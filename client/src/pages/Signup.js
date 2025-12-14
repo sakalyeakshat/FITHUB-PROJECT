@@ -4,112 +4,114 @@ import { createUser } from "../utils/API";
 import Auth from "../utils/auth";
 import Header from "../components/Header";
 
-
 export default function Signup() {
   const loggedIn = Auth.loggedIn();
 
-  // set up the orginal state of the form
   const [formState, setFormState] = useState({
     username: "",
     email: "",
     password: "",
+    confirmPassword: "",
   });
 
-  // set state for alert
   const [showAlert, setShowAlert] = useState(false);
 
-  // update state based on form input
   const handleChange = (event) => {
     const { name, value } = event.target;
-
-    setFormState({
-      ...formState,
-      [name]: value,
-    });
+    setFormState({ ...formState, [name]: value });
   };
 
-  // submit form
   const handleFormSubmit = async (event) => {
     event.preventDefault();
 
-    // use try/catch to handle errors
-    try {
-      // create new users
-      const response = await createUser(formState);
+    if (formState.password !== formState.confirmPassword) {
+      setShowAlert(true);
+      return;
+    }
 
-      // check the response
+    try {
+      const { username, email, password } = formState;
+      const response = await createUser({ username, email, password });
+
       if (!response.ok) {
-        throw new Error("something went wrong!");
+        throw new Error("Something went wrong!");
       }
 
-      // get token and user data from server
       const { token } = await response.json();
-      // use authenticaiton functionality
       Auth.login(token);
-
-
     } catch (err) {
       console.error(err);
       setShowAlert(true);
     }
   };
 
-  // If the user is logged in, redirect to the home page
   if (loggedIn) {
     return <Navigate to="/" />;
   }
 
   return (
-
     <div className="signup d-flex flex-column align-items-center justify-content-center text-center">
       <Header />
+
       <form onSubmit={handleFormSubmit} className="signup-form d-flex flex-column">
-        {/* --------------------username-------------------- */}
-        <label htmlFor="username">Username</label>
+        <label>Username</label>
         <input
           className="form-input"
-          value={formState.username}
-          placeholder="Your username"
           name="username"
-          type="username"
+          value={formState.username}
           onChange={handleChange}
+          placeholder="Your username"
         />
 
-        {/* --------------------email-------------------- */}
-        <label htmlFor="email">Email</label>
+        <label>Email</label>
         <input
           className="form-input"
-          value={formState.email}
-          placeholder="youremail@gmail.com"
           name="email"
           type="email"
+          value={formState.email}
           onChange={handleChange}
+          placeholder="youremail@gmail.com"
         />
 
-        {/* -------------------- password-------------------- */}
-        <label htmlFor="password">Password</label>
+        <label>Password</label>
         <input
           className="form-input"
-          value={formState.password}
-          placeholder="********"
           name="password"
           type="password"
+          value={formState.password}
           onChange={handleChange}
+          placeholder="********"
         />
 
-        {/* --------------------sign up btn-------------------- */}
-        <div className="btn-div">
-          <button disabled={!(formState.username && formState.email && formState.password)}
-            className="signup-btn mx-auto my-auto"
-          >Sign Up</button>
-        </div>
+        <label>Confirm Password</label>
+        <input
+          className="form-input"
+          name="confirmPassword"
+          type="password"
+          value={formState.confirmPassword}
+          onChange={handleChange}
+          placeholder="********"
+        />
 
-        {/* --------------------login link-------------------- */}
+        <button
+          className="signup-btn mx-auto my-auto"
+          disabled={!(
+            formState.username &&
+            formState.email &&
+            formState.password &&
+            formState.confirmPassword
+          )}
+        >
+          Sign Up
+        </button>
+
         <p className="link-btn">
-          Already have an account?{' '}
-          <Link to="/login">Log in</Link>
+          Already have an account? <Link to="/login">Log in</Link>
         </p>
-        {showAlert && <div className="err-message">Signup failed</div>}
+
+        {showAlert && (
+          <div className="err-message">Passwords do not match or signup failed</div>
+        )}
       </form>
     </div>
   );

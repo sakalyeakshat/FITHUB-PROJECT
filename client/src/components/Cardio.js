@@ -1,105 +1,200 @@
-import React, { useState } from 'react'
-import { Navigate } from 'react-router-dom';
+import React, { useState } from "react";
+import { Navigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Auth from "../utils/auth";
-import { createCardio } from '../utils/API';
+import { createCardio } from "../utils/API";
 import Header from "./Header";
-import cardioIcon from "../assets/images/cardio-w.png"
+import cardioIcon from "../assets/images/cardio-w.png";
 
 export default function Cardio() {
-    const [cardioForm, setCardioForm] = useState({
-        name: "",
-        distance: "",
-        duration: "",
-        date: ""
-    })
-    const [startDate, setStartDate] = useState(new Date());
-    const [message, setMessage] = useState("")
-    const loggedIn = Auth.loggedIn();
+  const loggedIn = Auth.loggedIn();
 
-    const handleCardioChange = (event) => {
-        const { name, value } = event.target;
-        setCardioForm({ ...cardioForm, [name]: value })
-    }
+  const [cardioForm, setCardioForm] = useState({
+    name: "",
+    distance: "",
+    duration: "",
+    calories: "",
+    intensity: "moderate",
+    location: "",
+    notes: "",
+    date: "",
+  });
 
-    const handleDateChange = date => {
-        setStartDate(date);
-        handleCardioChange({
-            target: { name: "date", value: date }
-        })
-    }
+  const [startDate, setStartDate] = useState(new Date());
+  const [message, setMessage] = useState("");
 
-    const validateForm = (form) => {
-        return form.name && form.distance && form.duration && form.date;
-    }
+  const handleCardioChange = (event) => {
+    const { name, value } = event.target;
+    setCardioForm({ ...cardioForm, [name]: value });
+  };
 
-    const handleCardioSubmit = async (event) => {
-        event.preventDefault();
+  const handleDateChange = (date) => {
+    setStartDate(date);
+    handleCardioChange({
+      target: { name: "date", value: date },
+    });
+  };
 
-        //get token
-        const token = loggedIn ? Auth.getToken() : null;
-        if (!token) return false;
+  const validateForm = (form) => {
+    return (
+      form.name &&
+      form.distance &&
+      form.duration &&
+      form.calories &&
+      form.date
+    );
+  };
 
-        // get user id 
-        const userId = Auth.getUserId();
+  const handleCardioSubmit = async (event) => {
+    event.preventDefault();
 
-        // cardio submit
-        if (validateForm(cardioForm)) {
-            try {
-                // add userid to cardio form
-                cardioForm.userId = userId;
+    const token = loggedIn ? Auth.getToken() : null;
+    if (!token) return false;
 
-                const response = await createCardio(cardioForm, token);
+    const userId = Auth.getUserId();
 
-                if (!response.ok) {
-                    throw new Error('something went wrong!');
-                }
+    if (validateForm(cardioForm)) {
+      try {
+        const payload = { ...cardioForm, userId };
 
-                setMessage("Cardio successfully added!")
-                setTimeout(() => {
-                    setMessage("")
-                }, 3000);
-            } catch (err) {
-                console.error(err)
-            }
+        const response = await createCardio(payload, token);
+
+        if (!response.ok) {
+          throw new Error("Something went wrong");
         }
 
-        // clear form input
+        setMessage("Cardio activity added successfully!");
+        setTimeout(() => setMessage(""), 3000);
+
         setCardioForm({
-            name: "",
-            distance: "",
-            duration: "",
-            date: ""
+          name: "",
+          distance: "",
+          duration: "",
+          calories: "",
+          intensity: "moderate",
+          location: "",
+          notes: "",
+          date: "",
         });
+      } catch (err) {
+        console.error(err);
+      }
     }
+  };
 
-    if (!loggedIn) {
-        return <Navigate to="/login" />;
-    }
+  // Pace calculation (minutes per mile)
+  const pace =
+    cardioForm.distance && cardioForm.duration
+      ? (cardioForm.duration / cardioForm.distance).toFixed(2)
+      : null;
 
-    return (
-        <div className='cardio'>
-            <Header />
-            <div className="d-flex flex-column align-items-center">
-                <h2 className='title text-center'>Add Exercise</h2>
-                <form className='cardio-form d-flex flex-column' onSubmit={handleCardioSubmit}>
-                    <div className='d-flex justify-content-center'><img alt="cardio" src={cardioIcon} className="exercise-form-icon" /></div>
-                    <label >Name:</label>
-                    <input type="text" name="name" id="name" placeholder="Running"
-                        value={cardioForm.name} onChange={handleCardioChange} />
-                    <label >Distance (miles):</label>
-                    <input type="number" name="distance" id="distance" placeholder="0"
-                        value={cardioForm.distance} onChange={handleCardioChange} />
-                    <label >Duration (minutes):</label>
-                    <input type="number" name="duration" id="duration" placeholder="0"
-                        value={cardioForm.duration} onChange={handleCardioChange} />
-                    <label>Date:</label>
-                    <DatePicker selected={startDate} value={cardioForm.date} onChange={handleDateChange} placeholderText="mm/dd/yyyy" />
-                    <button className='submit-btn cardio-submit-btn' type="submit" disabled={!validateForm(cardioForm)} >Add</button>
-                </form>
-                <p className='message'>{message}</p>
-            </div>
-        </div>
-    )
+  if (!loggedIn) {
+    return <Navigate to="/login" />;
+  }
+
+  return (
+    <div className="cardio">
+      <Header />
+
+      <div className="d-flex flex-column align-items-center">
+        <h2 className="title text-center">Add Cardio Activity</h2>
+
+        <form className="cardio-form d-flex flex-column" onSubmit={handleCardioSubmit}>
+          <div className="d-flex justify-content-center">
+            <img
+              alt="cardio"
+              src={cardioIcon}
+              className="exercise-form-icon"
+            />
+          </div>
+
+          <label>Activity Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Running"
+            value={cardioForm.name}
+            onChange={handleCardioChange}
+          />
+
+          <label>Distance (miles)</label>
+          <input
+            type="number"
+            name="distance"
+            placeholder="0"
+            value={cardioForm.distance}
+            onChange={handleCardioChange}
+          />
+
+          <label>Duration (minutes)</label>
+          <input
+            type="number"
+            name="duration"
+            placeholder="0"
+            value={cardioForm.duration}
+            onChange={handleCardioChange}
+          />
+
+          <label>Calories Burned</label>
+          <input
+            type="number"
+            name="calories"
+            placeholder="0"
+            value={cardioForm.calories}
+            onChange={handleCardioChange}
+          />
+
+          <label>Intensity</label>
+          <select
+            name="intensity"
+            value={cardioForm.intensity}
+            onChange={handleCardioChange}
+          >
+            <option value="low">Low</option>
+            <option value="moderate">Moderate</option>
+            <option value="high">High</option>
+          </select>
+
+          <label>Location</label>
+          <select
+            name="location"
+            value={cardioForm.location}
+            onChange={handleCardioChange}
+          >
+            <option value="">Select</option>
+            <option value="indoor">Indoor</option>
+            <option value="outdoor">Outdoor</option>
+          </select>
+
+          <label>Date</label>
+          <DatePicker
+            selected={startDate}
+            onChange={handleDateChange}
+            placeholderText="mm/dd/yyyy"
+          />
+
+          {pace && <p className="pace">Pace: {pace} min/mile</p>}
+
+          <label>Notes</label>
+          <textarea
+            name="notes"
+            placeholder="How was your workout?"
+            value={cardioForm.notes}
+            onChange={handleCardioChange}
+          />
+
+          <button
+            className="submit-btn cardio-submit-btn"
+            type="submit"
+            disabled={!validateForm(cardioForm)}
+          >
+            Add Cardio
+          </button>
+        </form>
+
+        {message && <p className="message success">{message}</p>}
+      </div>
+    </div>
+  );
 }

@@ -10,7 +10,7 @@ export default function Login() {
 
   const loggedIn = Auth.loggedIn();
 
-  // update state based on form input changes
+  
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -20,11 +20,11 @@ export default function Login() {
     });
   };
 
-  // submit form
+  
   const handleFormSubmit = async (event) => {
     event.preventDefault();
 
-    // check the response
+    
     try {
       const response = await loginUser(formState);
 
@@ -32,7 +32,7 @@ export default function Login() {
         throw new Error("something went wrong");
       }
 
-      // use authentication function
+      
       const { token, user } = await response.json();
       Auth.login(token);
       console.log(user);
@@ -41,14 +41,14 @@ export default function Login() {
       setShowAlert(true);
     }
 
-    // clear form values
+    
     setFormState({
       email: "",
       password: "",
     });
   };
 
-  // If the user is logged in, redirect to the home page
+  
   if (loggedIn) {
     return <Navigate to="/" />;
   }

@@ -1,4 +1,4 @@
-# FitTrack
+# FitHub
 A MERN-stack fitness tracker app.
 
 ## Table of Contents
@@ -13,7 +13,7 @@ A MERN-stack fitness tracker app.
 
 ## Description:
 
-A user-friendly MERN-stack application that enables individuals to easily track and manage their daily fitness routines. Features include logging and tracking of both cardio and resistance exercises, viewing of workout history, and ability to delete exercises.
+A user-friendly MERN-stack fitness application designed to help individuals efficiently track, manage, and monitor their daily workout routines. The platform allows users to log both cardio and resistance exercises, record key workout details, and maintain a complete history of their fitness activities. Users can easily view past workouts, analyze consistency over time, and remove exercises when needed, making the application a reliable tool for organized and goal-oriented fitness tracking.
 
 ## Technology:
 
@@ -66,23 +66,19 @@ npm run develop
 - Single Cardio History <br>
   ![Screenshot](./client/src/assets/screenshots/7.png)
 
-- Single Resistance History <br>
-  ![Screenshot](./client/src/assets/screenshots/8.png)
-
 ## License
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) <br>
-This project is licensed under MIT, for more information please visit [this website](https://opensource.org/licenses/MIT)
+This project is licensed under the MIT License.
 
 ## Contribution
 
 - Icons are from www.flaticon.com
 - Backgroun photos are from www.pexels.com
-- Made with ❤️ by Wenwen Tian
+- Made with ❤️ by Akshat Sakalye
 
 ## Questions?
 
 Please feel free to contact me if you need any further information:
 
-- [Email](wwtian9@gmail.com)
-- [Github Profile](https://github.com/joce1ynn)
+- [Email](sakalyeakshat@gmail.com)
+- [Github Profile](https://github.com/sakalyeakshat)

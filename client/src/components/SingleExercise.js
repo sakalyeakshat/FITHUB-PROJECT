@@ -22,11 +22,11 @@ export default function SingleExercise() {
 
     useEffect(() => {
         const displayExercise = async (exerciseId) => {
-            //get token
+            
             const token = loggedIn ? Auth.getToken() : null;
             if (!token) return false;
 
-            // fetch cardio data by id
+    
             if (type === "cardio") {
                 try {
                     const response = await getCardioById(exerciseId, token);
@@ -38,7 +38,7 @@ export default function SingleExercise() {
                 } catch (err) { console.error(err) }
             }
 
-            // fetch resistance data by id
+            
             else if (type === "resistance") {
                 try {
                     const response = await getResistanceById(exerciseId, token);
@@ -71,7 +71,7 @@ export default function SingleExercise() {
                 {
                     label: "Delete",
                     onClick: async () => {
-                        // delete cardio data
+                    
                         if (type === "cardio") {
                             try {
                                 const response = await deleteCardio(exerciseId, token);
@@ -80,7 +80,7 @@ export default function SingleExercise() {
                             catch (err) { console.error(err) }
                         }
 
-                        // delete resistance data
+                    
                         else if (type === "resistance") {
                             try {
                                 const response = await deleteResistance(exerciseId, token);
@@ -89,7 +89,7 @@ export default function SingleExercise() {
                             catch (err) { console.error(err) }
                         }
 
-                        // go back to history
+                        
                         navigate("/history")
                     }
                 }

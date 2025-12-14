@@ -11,7 +11,7 @@ export default function Exercise() {
   const navigate = useNavigate()
 
 
-  // If the user is not logged in, redirect to the login page
+  
   if (!loggedIn) {
     return <Navigate to="/login" />;
   }

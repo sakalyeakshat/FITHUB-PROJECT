@@ -62,7 +62,7 @@ code {
 
 /* --------------------------------- 2. home page---------------------------------  */
 .homepage {
-  background-image: url("./assets/images/run.jpg");
+  background-image: url("./assets/images/fitti1.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -199,13 +199,13 @@ code {
 
 .cardio-title,
 .cardio-btn {
-  background-color: var(--main-color);
+  background-color: lightseagreen;
   color: black;
 }
 
 .resistance-title,
 .resistance-btn {
-  background-color: lightskyblue;
+  background-color: orange;
   color: black;
 }
 
@@ -273,7 +273,7 @@ code {
 
 .resistance,
 .single-resistance {
-  background-image: url("./assets/images/dumbell.jpeg");
+  background-image: url("./assets/images/ressi2.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -289,9 +289,9 @@ code {
   border-radius: 10px;
   padding: 20px;
   width: 290px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(51, 14, 145, 0.64);
   backdrop-filter: blur(30px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px black;
 }
 
 .cardio-form label,
